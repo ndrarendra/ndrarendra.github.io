@@ -122,7 +122,7 @@ export const experience = [
     position: "Researcher",
     company: "BlackBerry Innovation Center, ITB",
     companyLink: "https://www.itb.ac.id",
-    time: "Jan 2015 - Feb 2016",
+    time: "Aug 2015 - Feb 2016",
     address: "Bandung, Indonesia",
     points: [
       "Researched data processing for mobile and embedded systems and wrote the technical documentation (C, C++, Java).",
