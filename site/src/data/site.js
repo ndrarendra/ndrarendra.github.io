@@ -150,7 +150,7 @@ export const education = [
     info: "Dual degree with Pukyong National University. GPA 3.5 / 4.0.",
   },
   {
-    type: "BS in Computer Science",
+    type: "BEd in Computer Science Education",
     time: "2009 - 2014",
     place: "Indonesia University of Education",
     info: "GPA 3.37 / 4.0.",
