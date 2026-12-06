@@ -29,12 +29,12 @@ export const about = {
   headline: "Go Back To The Source.",
   bio: [
     "I work across data engineering, analysis, AI and full stack development. Most of the projects I've been part of needed more than one of these at once, so I've learned to follow a problem from the raw data all the way to the people who use the result.",
-    "One habit runs through all of it. When a number doesn't add up, I go back to the source until I understand why. At Jeonbuk Bank, that meant getting three teams to agree on a single definition for each metric. At LG Uplus, it meant building a tool that traces every column through more than 300 stored procedures.",
+    "One habit runs through all of it. When a number doesn't add up, I go back to the source until I understand why. At Jeonbuk Bank, that meant getting three teams to agree on a single definition for each metric. At LG Uplus, it meant building a tool that traces every column through more than 750 stored procedures.",
     "I spent five years building clinical research systems, where every change to the data has to be explainable, and I still work that way. I hold a PhD in Management Information Systems, work in Korean and English, and live in Seoul as a permanent resident (F-5).",
   ],
   numbers: [
     { value: 10, suffix: "+", label: "years of work, including research" },
-    { value: 300, suffix: "+", label: "stored procedures traced at LG Uplus" },
+    { value: 750, suffix: "+", label: "stored procedures traced at LG Uplus" },
     { value: 200, suffix: "K+", label: "images processed by one pipeline at Symyoo" },
   ],
 };
@@ -78,7 +78,7 @@ export const experience = [
     address: "Seoul",
     points: [
       "Moving a DB2 data warehouse to BigQuery, covering L0 to L2 data, stored procedures and DataStage jobs.",
-      "Built a column-level lineage tool in SQL and JavaScript UDFs. Tracing 300+ stored procedures now takes one or two days instead of about a month.",
+      "Built a column-level lineage tool in SQL and JavaScript UDFs. Tracing 750+ BigQuery stored procedures now takes under 5 minutes instead of months by hand.",
       "Automated procedure conversion with an AI agent. Every converted procedure is checked by running the same input on both platforms.",
     ],
   },
@@ -200,7 +200,7 @@ export const projects = {
       type: "Data engineering",
       title: "Column-Level Lineage For A DB2 To BigQuery Migration",
       summary:
-        "Written in SQL and JavaScript UDFs, it follows control flow, temp tables, variables and dynamic SQL back to the source columns, then grades each result PASS, CHECK or UNRESOLVED. Static checks catch risky statements before anything runs. Lineage analysis for 300+ stored procedures went from about a month to one or two days.",
+        "Written in SQL and JavaScript UDFs, it follows control flow, temp tables, variables and dynamic SQL back to the source columns, then grades each result PASS, CHECK or UNRESOLVED. Static checks catch risky statements before anything runs. Lineage extraction for 750+ stored procedures went from months of manual work to under 5 minutes.",
       img: "/images/projects/lineage.svg",
       link: "",
       github: "",
