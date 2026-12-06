@@ -135,7 +135,7 @@ export const education = [
     type: "PhD in Management Information Systems",
     time: "2017 - 2020",
     place: "Dong-A University",
-    info: "Deep learning research, including Twitter sentiment analysis and income prediction. GPA 4.30 / 4.5, five published papers.",
+    info: "Deep learning research, including Twitter sentiment analysis and income prediction. GPA 4.29 / 4.5, five published papers.",
   },
   {
     type: "MEng in Information Systems (dual degree)",
@@ -185,7 +185,7 @@ export const certifications = [
   {
     name: "KBS Korean Language Test for Foreigners, Level 4",
     issuer: "KBS한국어진흥원",
-    date: "Jun 2026",
+    date: "Jul 2026",
     link: "",
   },
 ];
