@@ -214,6 +214,10 @@ export const projects = {
       img: "/images/projects/pocket-teacher.svg",
       link: "https://www.pocketteacherapp.com/",
       github: "",
+      stores: [
+        { label: "App Store", href: "https://apps.apple.com/kr/app/pocket-teacher-app/id6761681385" },
+        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.pocketteacher.app" },
+      ],
     },
     {
       type: "Data engineering",

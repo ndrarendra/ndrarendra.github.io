@@ -24,43 +24,66 @@ const Cover = ({ img, title, link, className = "" }) => {
   );
 };
 
-const Links = ({ link, github, note, compact = false }) => {
-  if (!link && !github) {
+const textLink = "text-lg font-semibold underline md:text-base";
+
+const StoreLinks = ({ stores, className = "" }) =>
+  stores.map((s) => (
+    <a key={s.href} href={s.href} target="_blank" rel="noreferrer" className={`${textLink} ${className}`}>
+      {s.label}
+    </a>
+  ));
+
+const Links = ({ link, github, note, stores = [], compact = false }) => {
+  if (!link && !github && stores.length === 0) {
     return <p className="mt-2 font-medium text-dark/75 dark:text-light/75 sm:text-sm">{note}</p>;
   }
+  if (compact) {
+    return (
+      <div className="mt-2 flex w-full items-center justify-between">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          {link ? (
+            <a href={link} target="_blank" rel="noreferrer" className={textLink}>
+              Visit
+            </a>
+          ) : null}
+          {!link && github ? (
+            <a href={github} target="_blank" rel="noreferrer" className={textLink}>
+              View code
+            </a>
+          ) : null}
+          <StoreLinks stores={stores} />
+        </div>
+        {github ? (
+          <a href={github} target="_blank" rel="noreferrer" aria-label="Code on GitHub" className="w-8 md:w-6">
+            <GithubIcon />
+          </a>
+        ) : null}
+      </div>
+    );
+  }
   return (
-    <div className={`mt-2 flex items-center ${compact ? "w-full justify-between" : ""}`}>
+    <div className="mt-2 flex flex-wrap items-center">
       {github ? (
-        <a href={github} target="_blank" rel="noreferrer" aria-label="Code on GitHub" className={compact ? "w-8 md:w-6 order-2" : "w-10"}>
+        <a href={github} target="_blank" rel="noreferrer" aria-label="Code on GitHub" className="w-10">
           <GithubIcon />
         </a>
       ) : null}
       {link ? (
-        compact ? (
-          <a href={link} target="_blank" rel="noreferrer" className="text-lg font-semibold underline md:text-base">
-            Visit
-          </a>
-        ) : (
-          <a
-            href={link}
-            target="_blank"
-            rel="noreferrer"
-            className={`${github ? "ml-4" : ""} rounded-lg bg-dark text-light p-2 px-6 text-lg font-semibold dark:bg-light dark:text-dark sm:px-4 sm:text-base`}
-          >
-            Visit project
-          </a>
-        )
-      ) : null}
-      {compact && !link && github ? (
-        <a href={github} target="_blank" rel="noreferrer" className="text-lg font-semibold underline md:text-base">
-          View code
+        <a
+          href={link}
+          target="_blank"
+          rel="noreferrer"
+          className={`${github ? "ml-4" : ""} rounded-lg bg-dark text-light p-2 px-6 text-lg font-semibold dark:bg-light dark:text-dark sm:px-4 sm:text-base`}
+        >
+          Visit project
         </a>
       ) : null}
+      <StoreLinks stores={stores} className="ml-4" />
     </div>
   );
 };
 
-const FeaturedProject = ({ type, title, summary, img, link, github, note }) => {
+const FeaturedProject = ({ type, title, summary, img, link, github, note, stores }) => {
   return (
     <article className="w-full flex items-center justify-between relative rounded-br-2xl rounded-3xl border border-solid border-dark bg-light shadow-2xl p-12 dark:bg-dark dark:border-light lg:flex-col lg:p-8 xs:rounded-2xl xs:rounded-br-3xl xs:p-4">
       <div className="absolute top-0 -right-3 -z-10 w-[101%] h-[103%] rounded-[2.5rem] bg-dark rounded-br-3xl dark:bg-light xs:-right-2 sm:h-[102%] xs:w-full xs:rounded-[1.5rem]" />
@@ -69,13 +92,13 @@ const FeaturedProject = ({ type, title, summary, img, link, github, note }) => {
         <span className="text-primary font-medium text-xl dark:text-primaryDark xs:text-base">{type}</span>
         <h2 className="my-2 w-full text-left text-4xl font-bold dark:text-light sm:text-2xl">{title}</h2>
         <p className="my-2 font-medium text-dark dark:text-light sm:text-sm">{summary}</p>
-        <Links link={link} github={github} note={note} />
+        <Links link={link} github={github} note={note} stores={stores} />
       </div>
     </article>
   );
 };
 
-const Project = ({ type, title, summary, img, link, github, note }) => {
+const Project = ({ type, title, summary, img, link, github, note, stores }) => {
   return (
     <article className="w-full flex flex-col items-center justify-center rounded-2xl border border-solid border-dark bg-light p-6 relative dark:bg-dark dark:border-light xs:p-4">
       <div className="absolute top-0 -right-3 -z-10 w-[101%] h-[103%] rounded-[2rem] bg-dark rounded-br-3xl dark:bg-light md:-right-2 md:w-[101%] xs:h-[102%] xs:rounded-[1.5rem]" />
@@ -84,7 +107,7 @@ const Project = ({ type, title, summary, img, link, github, note }) => {
         <span className="text-primary font-medium text-xl dark:text-primaryDark lg:text-lg md:text-base">{type}</span>
         <h2 className="my-2 w-full text-left text-3xl font-bold lg:text-2xl">{title}</h2>
         <p className="mb-2 font-medium text-dark dark:text-light md:text-sm">{summary}</p>
-        <Links link={link} github={github} note={note} compact />
+        <Links link={link} github={github} note={note} stores={stores} compact />
       </div>
     </article>
   );
